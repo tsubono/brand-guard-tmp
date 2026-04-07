@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ config('app.name', 'BrandGuard') }}</title>
+    @include('partials.favicon')
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
@@ -65,20 +66,20 @@
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
           rel="stylesheet">
 </head>
-<body class="bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 min-h-screen font-ui_sans_serif flex items-center justify-center p-4">
-<div class="w-full max-w-md">
+<body class="bg-gray-100 min-h-screen font-ui_sans_serif">
+<x-nav />
+
+<div class="min-h-[calc(100vh-88px)] flex items-center justify-center p-4">
+<div class="w-full max-w-md min-w-0">
     <!-- Logo/Site Title -->
     <div class="text-center mb-8">
-        <!-- TODO: ロゴ -->
-{{--        <img src="https://c.animaapp.com/mmg06e45ShyqHB/assets/logo_black-ChI3HNR6.svg" alt="Cotobox"--}}
-{{--             class="h-10 w-auto mx-auto mb-4"/>--}}
-{{--        <h1 class="text-2xl font-bold bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">--}}
-{{--            商標登録サービス「BrandGuard」--}}
-{{--        </h1>--}}
+        <a href="{{ url('/') }}" class="inline-block">
+            <img src="{{ asset('logo.svg') }}" alt="{{ config('app.name', 'BrandGuard') }}" class="h-10 w-auto max-h-12 mx-auto object-contain" width="180" height="40" decoding="async" />
+        </a>
     </div>
 
     <!-- Form Card -->
-    <div class="bg-white/90 backdrop-blur-sm shadow-2xl rounded-2xl p-8">
+    <div class="bg-white/90 backdrop-blur-sm shadow-2xl rounded-2xl p-5 sm:p-8 min-w-0">
         {{ $slot }}
     </div>
 

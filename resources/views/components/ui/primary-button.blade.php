@@ -1,5 +1,5 @@
-@props(['type' => 'submit'])
+@props(['type' => 'submit', 'disabled' => false])
 
-<button type="{{ $type }}" {{ $attributes->merge(['class' => 'w-full bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 text-white font-semibold py-3 rounded-xl shadow-md hover:shadow-lg hover:from-indigo-700 hover:via-purple-700 hover:to-pink-700 transition-all']) }}>
+<button type="{{ $type }}" @disabled($disabled) {{ $attributes->merge(['class' => 'w-full py-3 bg-blue-600 text-white font-medium rounded-lg shadow-md hover:bg-blue-700 transition-all disabled:opacity-60 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-500 disabled:hover:bg-slate-300']) }}>
     {{ $slot }}
 </button>

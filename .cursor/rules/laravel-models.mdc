@@ -1,0 +1,27 @@
+---
+description: Laravel Eloquentモデルの共通仕様（guarded・リレーション）
+globs: app/Models/**/*.php
+alwaysApply: false
+---
+
+# Laravel モデル規約
+
+## 1. 一括代入（Mass Assignment）
+
+- **必ずホワイトリスト方式**で `protected $guarded = ['id'];` を使用する。
+- `$fillable` は使わない。
+
+```php
+protected $guarded = ['id'];
+```
+
+## 2. リレーション
+
+- テーブル設計のFK（外部キー）に応じて、モデルにリレーションを定義する。
+- `belongsTo` / `hasMany` / `hasOne` を適切に設定する。
+- リレーション名はスネークケースではなく、メソッド名としてキャメルケース（例: `prefecture`, `userIdentityFiles`）で定義する。
+
+例:
+- User `prefecture_id` → `belongsTo(Prefecture::class)` の `prefecture`
+- User has many UserIdentityFile → `hasMany(UserIdentityFile::class)` の `userIdentityFiles`
+- Application belongs to User → `belongsTo(User::class)` の `user`

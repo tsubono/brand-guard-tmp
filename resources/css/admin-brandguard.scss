@@ -1,0 +1,226 @@
+/**
+ * BrandGuard 管理画面: Gentelella デモ（Colorlib）に近い密度・見出しサイズへ調整。
+ * gentelella の custom.scss が .right_col h1 を 40px 等に固定するため、このファイルで上書きする。
+ * 参考: https://colorlib.com/polygon/gentelella/
+ */
+
+/* ----- 右カラム基調: デモ同等の 13px 系・落ち着いた色 ----- */
+body.nav-md .right_col.admin-right-col,
+body.nav-sm .right_col.admin-right-col {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: #73879c;
+}
+
+/* サイドバーセクション見出し（全大文字の小さめラベル） */
+.left_col .menu_section h3 {
+  font-size: 0.6875rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45) !important;
+  margin: 1.25rem 0 0.5rem !important;
+}
+
+/* ページタイトル帯: 高さ固定をやめ、デモの h3 相当（~22px）に統一 */
+.right_col.admin-right-col .page-title {
+  height: auto;
+  min-height: 0;
+  padding: 6px 0 14px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid #e6e9ed;
+}
+
+.right_col.admin-right-col .page-title .title_left h1,
+.right_col.admin-right-col .page-title .title_left h2,
+.right_col.admin-right-col .page-title .title_left h3 {
+  margin: 0 !important;
+  font-size: 1.375rem !important; /* ~22px: demo .page-title .title_left h3 */
+  font-weight: 500 !important;
+  line-height: 1.35 !important;
+  color: #5a738e !important;
+  letter-spacing: 0.01em;
+}
+
+/* カード見出し: Gentelella x_title の h4 相当（~17–18px）*/
+.right_col.admin-right-col .card .card-header {
+  padding: 0.55rem 1rem;
+  background-color: #fff;
+  border-bottom: 1px solid #e6e9ed;
+}
+
+.right_col.admin-right-col .card .card-header h1.card-title,
+.right_col.admin-right-col .card .card-header h2.card-title,
+.right_col.admin-right-col .card .card-header h3.card-title,
+.right_col.admin-right-col .card .card-header h4.card-title,
+.right_col.admin-right-col .card .card-header h5.card-title,
+.right_col.admin-right-col .card .card-title {
+  margin: 0 !important;
+  font-size: 1.0625rem !important; /* 17px */
+  font-weight: 500 !important;
+  line-height: 1.4 !important;
+  color: #5a738e !important;
+}
+
+.right_col.admin-right-col .card .card-body {
+  font-size: inherit;
+}
+
+.right_col.admin-right-col .card .card-body .form-group label,
+.right_col.admin-right-col .card .card-footer .form-group label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #5a738e;
+  margin-bottom: 0.25rem;
+}
+
+/* 定義リスト（詳細画面） */
+.right_col.admin-right-col .card .card-body dl.row dt {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #5a738e;
+}
+
+.right_col.admin-right-col .card .card-body dl.row dd {
+  font-size: inherit;
+  margin-bottom: 0.5rem;
+}
+
+/* テーブル */
+.right_col.admin-right-col .table {
+  font-size: inherit;
+  margin-bottom: 0;
+}
+
+.right_col.admin-right-col .table thead th {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0.02em;
+  color: #5a738e;
+  border-bottom-width: 1px;
+  vertical-align: middle;
+}
+
+.right_col.admin-right-col .table td {
+  vertical-align: middle;
+}
+
+/* 一覧の操作ボタン密度 */
+.right_col.admin-right-col .btn-sm {
+  font-size: 0.75rem;
+}
+
+/* カード内の本文見出し（将来的なコンテンツ用） */
+.right_col.admin-right-col .card-body > h1:first-child {
+  font-size: 1.375rem !important;
+  font-weight: 500 !important;
+  line-height: 1.35 !important;
+  color: #5a738e !important;
+  margin-top: 0 !important;
+}
+
+.right_col.admin-right-col .card-body h2 {
+  font-size: 1.125rem !important;
+  font-weight: 500 !important;
+}
+
+.right_col.admin-right-col .card-body h3:not(.card-title) {
+  font-size: 1.0625rem !important;
+  font-weight: 500 !important;
+}
+
+/* チャット */
+.admin-chat-scroll {
+  max-height: 520px;
+}
+
+.admin-chat-bubble-wrap {
+  max-width: 70%;
+}
+
+.admin-chat-content {
+  white-space: pre-wrap;
+  font-size: inherit;
+}
+
+.admin-chat-image-thumb {
+  max-width: 180px;
+  border-radius: 6px;
+  border: 1px solid #e6e9ed;
+}
+
+/* 詳細: 商品チェック枠（インライン style 回避） */
+.admin-product-check-scroll {
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+/* ログインカード見出し */
+.admin-login-card-wrap .card .card-header h3.card-title {
+  font-size: 1.125rem !important;
+  font-weight: 500 !important;
+  color: #5a738e !important;
+  margin: 0 !important;
+}
+
+/* トップバー: ハンバーガー＋ログアウトを1行・高さを抑える */
+.main_container .admin-top-nav-wrap .nav_menu {
+  margin-bottom: 8px;
+  float: none;
+  width: 100%;
+}
+
+.admin-top-nav-inner {
+  min-height: 42px;
+  max-height: 48px;
+}
+
+.admin-top-nav-wrap .nav_menu .navbar-nav {
+  float: none;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.admin-top-nav-wrap .nav_menu .nav-link {
+  padding: 0.35rem 0.5rem !important;
+  line-height: 1.2 !important;
+}
+
+.admin-nav-logout-form .btn {
+  font-size: 0.8125rem;
+  line-height: 1.25;
+  padding: 0.25rem 0.65rem;
+}
+
+/* ステータスバッジ: 文字をやや大きく */
+.right_col.admin-right-col .badge.admin-status-badge,
+.right_col.admin-right-col .table .badge {
+  font-size: 0.8125rem !important;
+  font-weight: 600;
+  padding: 0.4em 0.7em !important;
+  line-height: 1.2;
+}
+
+/* ステータスバッジ: Gentelella の .badge 上書きでも背景が効くよう明示 */
+.right_col.admin-right-col .badge.bg-success,
+.right_col.admin-right-col .badge.bg-info,
+.right_col.admin-right-col .badge.bg-secondary {
+  color: #fff !important;
+}
+
+.admin-form-select-status {
+  max-width: 280px;
+}
+
+.right_col.admin-right-col .table .btn-success,
+.right_col.admin-right-col .table .btn-success:disabled {
+  --bs-btn-color: #fff;
+}
+
+/* アラートは可読性を維持 */
+.right_col.admin-right-col .alert {
+  font-size: 0.875rem;
+}

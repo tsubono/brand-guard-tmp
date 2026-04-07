@@ -1,3 +1,17 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* 出願申込：スマホ「全体の流れ」ネイティブ details アコーディオン */
+.application-flow-acc > .application-flow-acc-summary {
+    list-style: none;
+}
+.application-flow-acc > .application-flow-acc-summary::-webkit-details-marker {
+    display: none;
+}
+.application-flow-acc .flow-acc-chevron {
+    transition: transform 0.2s ease;
+}
+.application-flow-acc[open] .flow-acc-chevron {
+    transform: rotate(180deg);
+}

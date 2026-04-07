@@ -1,0 +1,32 @@
+---
+description: ControllerではModelをconstructorで注入して使用する
+globs: app/Http/Controllers/**/*.php
+alwaysApply: true
+---
+
+# Controller の依存注入
+
+- **Model のインスタンスは constructor で注入して使用する。** メソッドごとに `new Model()` や `Model::query()` で初期化しない。
+- 必要な Model はコンストラクタの引数で受け取り、プロパティに保持して各アクションで使い回す。
+
+```php
+// ✅ GOOD
+class ApplicationController extends Controller
+{
+    public function __construct(
+        private Application $application,
+        private ExpertUser $expertUser,
+    ) {}
+
+    public function index()
+    {
+        return $this->application->with(...)->paginate(20);
+    }
+}
+
+// ❌ BAD（メソッド内で都度取得）
+public function index()
+{
+    $applications = Application::with(...)->paginate(20);
+}
+```

@@ -55,7 +55,7 @@
     <div class="text-center">
         <p class="text-sm text-slate-600">
             アカウントをお持ちでない方は
-            <x-ui.link href="{{ route('register') }}" class="font-semibold">
+            <x-ui.link href="{{ route('register.email') }}" class="font-semibold">
                 新規登録
             </x-ui.link>
         </p>

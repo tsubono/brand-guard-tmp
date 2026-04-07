@@ -1,7 +1,11 @@
-@props(['label' => null, 'value' => null, 'checked' => false, 'disabled' => false])
+@props(['label' => null, 'value' => null, 'checked' => false, 'disabled' => false, 'name' => null])
 
-<input @disabled($disabled) @checked($checked) type="checkbox" value="{{ $value }}"
-        {{ $attributes->merge(['class' => 'w-4 h-4 text-purple-600 border-purple-300 rounded focus:ring-purple-500 focus:ring-2 cursor-pointer']) }}>
-@if ($label)
-<span class="ml-2 text-sm text-slate-700">{{ $label }}</span>
-@endif
+<label class="flex items-center cursor-pointer">
+    <input @disabled($disabled) @checked($checked) type="checkbox" name="{{ $name }}" value="{{ $value }}"
+        {{ $attributes->merge(['class' => 'w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-blue-500']) }}>
+    @if ($label)
+        <span class="ml-3 text-slate-700">{{ $label }}</span>
+    @else
+        <span class="ml-3 text-slate-700">{{ $slot }}</span>
+    @endif
+</label>
